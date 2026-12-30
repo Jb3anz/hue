@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "mcp-server-filesystem",
+      "args": [
+        "C:\\Users\\ardui\\Documents\\ai-folder"
+      ]
+    },
+    "blender": {
+      "command": "blender-mcp"
+    },
+    "Parallel Search MCP": {
+      "url": "https://mcp.parallel.ai/mcp"
+    }
+  }
+}

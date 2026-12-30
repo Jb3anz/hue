@@ -1,0 +1,38 @@
+# H.U.E. — Core Runtime Dependencies (Windows, Python 3.12)
+# Install with: pip install -r requirements.txt
+
+# LLM backend client (Ollama)
+ollama==0.6.5
+
+# Local offline Web UI (FastAPI + Jinja2 + Uvicorn)
+fastapi==0.168.4
+uvicorn==0.58.0
+Jinja2==3.1.6
+
+# Vision, screenshots, and vector art
+pillow==13.0.0
+opencv-python-headless==5.1.0.95
+numpy==2.5.5
+
+# Speech-to-text & audio I/O
+faster-whisper==1.2.1
+sounddevice==0.5.6
+soundfile==0.14.0
+
+# Windows desktop control, UI Automation, audio, files & apps
+psutil==7.2.2
+pycaw==20260927
+comtypes==1.5.1
+pywin32==312
+uiautomation==2.0.29
+Send2Trash==2.2.0
+
+# Browser DOM automation (uses installed Chrome or Edge — no extra browser download needed)
+playwright==1.66.1
+
+# Optional / legacy TTS audition scripts (audition.py, audition2.py, voice_pocket.py)
+# kokoro-onnx==0.6.1
+# pocket-tts==4.0.1
+
+# Optional: packaging HUE.exe
+# pyinstaller==6.22.3

@@ -1,0 +1,10 @@
+# Separate venv for Chatterbox Nano GPU TTS (kept isolated due to numpy 1.26.4 pin)
+# First install PyTorch CUDA 12.8 wheels:
+#   pip install torch==2.7.1 torchaudio==2.7.1 torchvision==0.22.1 --index-url https://download.pytorch.org/whl/cu128
+# Then install:
+#   pip install -r requirements.txt
+
+chatterbox-tts==0.1.7
+numpy==1.26.4
+soundfile==0.14.0
+sounddevice==0.5.6

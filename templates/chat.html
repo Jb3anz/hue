@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ title }}</title>
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="logo">H.U.E.</span>
+        <span id="status-pill" class="pill pill-loading"><span class="dot"></span><span id="status-text">{{ initial_status | upper }}</span></span>
+        <span id="vram-pill" class="meta-pill" title="GPU VRAM usage">VRAM --</span>
+        <span id="voice-label" class="meta-text">{{ voice_label }}</span>
+      </div>
+      <div class="controls">
+        <button id="btn-memories" class="chip-btn btn-lavender" data-open="memories">Memories ({{ memories_count }})</button>
+        <button id="btn-docs" class="chip-btn btn-cyan" data-open="docs">Docs</button>
+        <button id="btn-view" class="chip-btn btn-green" data-open="view">View</button>
+        <button id="btn-voice" class="chip-btn" data-open="voice">Voice</button>
+        <button id="btn-ctrl" class="chip-btn {{ 'active-amber' if control_on else '' }}" data-action="control">Control: {{ 'ON' if control_on else 'OFF' }}</button>
+        <button id="btn-web" class="chip-btn {{ 'active-green' if web_on else '' }}" data-action="web">Web: {{ 'ON' if web_on else 'OFF' }}</button>
+        <button id="btn-brain" class="chip-btn {{ 'active-green' if brain_short == '35b' else ('active-cyan' if brain_short == '9b' else '') }}" data-action="brain">Brain: {{ brain_short }}</button>
+        <button id="btn-clear" class="chip-btn" data-action="clear">Clear</button>
+        <button id="btn-mini" class="chip-btn btn-cyan" data-action="mini" title="Toggle floating Mini HUD">Mini</button>
+        <button id="btn-logs" class="chip-btn" data-action="toggle-logs">Logs</button>
+        <button id="btn-og" class="chip-btn btn-muted" data-action="toggle-og" title="Show/hide classic Tkinter window">OG</button>
+        <button id="btn-pin" class="chip-btn {{ 'active-cyan' if pinned else '' }}" data-action="pin">{{ 'Pinned' if pinned else 'Pin' }}</button>
+      </div>
+    </header>
+
+    <div id="progress-wrap" class="progress-wrap hidden" aria-live="polite">
+      <div class="progress-meta">
+        <span id="progress-stage">Loading...</span>
+        <span id="progress-pct">0%</span>
+      </div>
+      <div class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <main id="chat-stream" class="chat-stream">
+        <div class="sys-chip info">H.U.E. Jinja2 HUD online · {{ memories_count }} memories · Localhost only (127.0.0.1:{{ port }})</div>
+        {% for m in messages %}
+          {% if m.role == 'user' %}
+            <div class="row row-user">
+              <article class="bubble bubble-user">
+                <div class="bubble-hdr">
+                  <span class="who">You</span>
+                  <span class="ts">{{ m.ts }}</span>
+                </div>
+                <div class="bubble-body">{{ m.text }}</div>
+              </article>
+            </div>
+          {% elif m.role == 'assistant' %}
+            <div class="row row-hue">
+              <article class="bubble bubble-hue">
+                <div class="bubble-hdr">
+                  <span class="who">H.U.E.</span>
+                  <span class="ts">{{ m.ts }}</span>
+                  <div class="bubble-actions">
+                    <button class="mini-link" data-copy>Copy</button>
+                    <button class="mini-link" data-replay>Replay</button>
+                    <button class="mini-link" data-read>Read aloud</button>
+                  </div>
+                </div>
+                <div class="bubble-body">{{ m.text }}</div>
+              </article>
+            </div>
+          {% endif %}
+        {% endfor %}
+      </main>
+
+      <aside id="log-drawer" class="log-drawer hidden">
+        <div class="log-hdr">
+          <span>Live Terminal Logs</span>
+          <span class="log-path">logs/hue.log</span>
+          <button id="btn-close-logs" class="mini-link">Hide</button>
+        </div>
+        <div id="log-lines" class="log-lines">
+          {% for ln in logs %}
+            <div class="log-line lvl-{{ ln.level | lower }}">
+              <span class="log-ts">[{{ ln.ts }}]</span>
+              <span class="log-lvl">{{ ln.level }}</span>
+              <span class="log-tag">|{{ ln.tag }}|</span>
+              <span class="log-msg">{{ ln.msg }}</span>
+            </div>
+          {% endfor %}
+        </div>
+      </aside>
+    </div>
+
+    <footer class="composer">
+      <div class="meter-track" title="Live mic input level (amber line = trigger threshold)">
+        <div id="meter-fill" class="meter-fill" style="width: 0%"></div>
+        <div id="meter-thresh" class="meter-thresh" style="left: 14%"></div>
+      </div>
+      <div class="input-shell">
+        <textarea id="prompt-input" rows="2" placeholder="Message H.U.E. (Enter to send, Shift+Enter newline, /do <task> for desktop agent)..."></textarea>
+        <div class="composer-actions">
+          <div class="btn-row">
+            <button id="btn-send" class="btn-primary">Send</button>
+            <button id="btn-talk" class="btn-ghost" title="Push-to-talk (Ctrl+M)">Talk</button>
+            <button id="btn-screen" class="btn-ghost btn-purple" title="Capture screen (Ctrl+S)">Screen</button>
+            <button id="btn-cam" class="btn-ghost btn-green" title="Capture webcam (Ctrl+W)">Cam</button>
+          </div>
+          <div class="btn-row">
+            <button id="btn-stop" class="btn-ghost btn-red" title="Abort speech/task (Esc)">Stop</button>
+            <button id="btn-research" class="btn-ghost btn-amber" title="Deep Research (Ctrl+R)">Research</button>
+            <button id="btn-mic" class="btn-ghost btn-muted" title="Cycle Mic mode (Ctrl+H)">Mic: OFF</button>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    window.HUE_INITIAL = {{ {
+      "brainShort": brain_short,
+      "controlOn": control_on,
+      "webOn": web_on,
+      "pinned": pinned,
+      "micMode": mic_mode,
+      "talking": talking,
+      "memoriesLabel": memories_label,
+      "status": initial_status,
+      "vram": vram
+    } | tojson }};
+  </script>
+  <script src="/static/app.js"></script>
+</body>
+</html>

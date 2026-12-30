@@ -1,0 +1,41 @@
+# Python / virtualenvs
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Local model weights & binaries (keep out of git)
+*.onnx
+*.bin
+*.gguf
+*.pt
+*.pth
+*.safetensors
+
+# Local databases, logs, and generated runtime files
+*.db
+*.db-wal
+*.db-shm
+*.db.bak
+logs/
+notes/
+watchers.json
+
+# Backups & archives
+backup/
+backup-*/
+*.zip
+
+# Nested duplicate dir if present
+hue-ai/
+
+# PyInstaller build outputs
+build/
+dist/
+*.spec
+
+# Optional local TTS runtime assets inside voicelab/
+voicelab/venv/
+voicelab/*.wav
+voicelab/voice_log.txt
